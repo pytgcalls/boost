@@ -13,6 +13,7 @@ if is_windows; then
 fi
 
 import libraries.properties
+import patch-boost.sh
 import setup-clang.sh
 
 sysroot=""
@@ -45,6 +46,7 @@ fi
 for arch in "${arch_builds[@]}"; do
   build_and_install "boost" b2-static \
       --update-submodules \
+      --setup-commands="patch_boost" \
       --linux="target-os=linux cxxflags=\"$(libcxx_flags)\"" \
       --windows="target-os=windows toolset=clang-win
         runtime-link=static
