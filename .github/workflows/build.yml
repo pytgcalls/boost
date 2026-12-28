@@ -58,7 +58,7 @@ jobs:
       - name: Install dependencies (Windows)
         if: matrix.platform.name == 'windows-x86_64'
         shell: msys2 {0}
-        run: pacman -S --noconfirm base-devel git
+        run: pacman -S --noconfirm base-devel git perl
 
       - name: Build boost (Linux)
         if: matrix.platform.container
